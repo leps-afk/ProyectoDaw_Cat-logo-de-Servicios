@@ -1,0 +1,25 @@
+.resumen {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+dl { margin: 0; }
+
+dl div {
+  border-top: 1px solid #e2e8f0;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 8rem 1fr;
+  padding: 0.65rem 0;
+}
+
+dt { color: #475569; font-weight: 600; }
+dd { margin: 0; }
+.estado { text-transform: capitalize; }

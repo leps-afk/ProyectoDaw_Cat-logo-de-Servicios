@@ -1,0 +1,15 @@
+.encabezado-tabla th {
+  background-color: #c3e8bd;
+  color: #040403;
+}
+
+.btn-primary {
+  background-color: #5b7553;
+  border-color: #5b7553;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #465e40;
+  border-color: #465e40;
+}

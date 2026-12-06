@@ -1,0 +1,118 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="mb-1">Gestión de pedidos</h2>
+      <p class="text-muted mb-0">Convierte presupuestos en pedidos para las empresas.</p>
+    </div>
+    <button class="btn btn-primary" (click)="openNew()">Nuevo pedido</button>
+  </div>
+
+  @if (aviso(); as mensaje) {
+    <app-alerta-mensaje [tipo]="mensaje.tipo" [mensaje]="mensaje.texto" (cerrar)="aviso.set(null)" />
+  }
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover align-middle">
+      <thead class="encabezado-tabla">
+        <tr>
+          <th>Presupuesto</th>
+          <th>Empresa</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Anticipo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pedido of pedidos(); track pedido.id) {
+          <tr>
+            <td>{{ nombrePaquete(pedido.paqueteId) }}</td>
+            <td>{{ nombreEmpresa(pedido.empresaId) }}</td>
+            <td>{{ pedido.fechaEvento | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-capitalize">{{ pedido.estado }}</td>
+            <td>{{ pedido.requiereAnticipo ? 'Sí' : 'No' }}</td>
+            <td>
+              <a class="btn btn-outline-primary btn-sm me-2" [routerLink]="['/resumen-pedido', pedido.id]">Ver resumen</a>
+              <button class="btn btn-primary btn-sm me-2" (click)="openEdit(pedido)">Editar</button>
+              <button class="btn btn-danger btn-sm" (click)="eliminar(pedido)">Eliminar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="text-center">No hay pedidos para mostrar.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" tabindex="-1" #modalPedido>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingId ? 'Editar pedido' : 'Nuevo pedido' }}</h5>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="modal.hide()"></button>
+      </div>
+
+      <form [formGroup]="formPedido" (ngSubmit)="guardar()">
+        <div class="modal-body">
+          @if (avisoForm(); as mensaje) {
+            <app-alerta-mensaje [tipo]="mensaje.tipo" [mensaje]="mensaje.texto" (cerrar)="avisoForm.set(null)" />
+          }
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="paquete">Presupuesto asociado</label>
+              <select id="paquete" class="form-select" formControlName="paqueteId" [class.is-invalid]="mensajeError('paqueteId')">
+                <option value="">Seleccione...</option>
+                @for (paquete of paquetes(); track paquete.id) {
+                  <option [value]="paquete.id">{{ paquete.cliente }} · {{ paquete.tipoEvento }}</option>
+                }
+              </select>
+              @if (mensajeError('paqueteId'); as error) { <div class="text-danger small">{{ error }}</div> }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="empresa">Empresa</label>
+              <select id="empresa" class="form-select" formControlName="empresaId" [class.is-invalid]="mensajeError('empresaId')">
+                <option value="">Seleccione...</option>
+                @for (empresa of empresas(); track empresa.id) {
+                  <option [value]="empresa.id">{{ empresa.nombre }}</option>
+                }
+              </select>
+              @if (mensajeError('empresaId'); as error) { <div class="text-danger small">{{ error }}</div> }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="fecha">Fecha del evento</label>
+              <input id="fecha" type="date" class="form-control" formControlName="fechaEvento" [min]="hoy" [class.is-invalid]="mensajeError('fechaEvento')" />
+              @if (mensajeError('fechaEvento'); as error) { <div class="text-danger small">{{ error }}</div> }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="estado">Estado</label>
+              <select id="estado" class="form-select" formControlName="estado">
+                @for (estado of estados; track estado) { <option [value]="estado">{{ estado }}</option> }
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input id="anticipo" type="checkbox" class="form-check-input" formControlName="requiereAnticipo" />
+            <label class="form-check-label" for="anticipo">Requiere anticipo</label>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="observaciones">Observaciones</label>
+            <textarea id="observaciones" rows="4" class="form-control" formControlName="observaciones" [class.is-invalid]="mensajeError('observaciones')"></textarea>
+            @if (mensajeError('observaciones'); as error) { <div class="text-danger small">{{ error }}</div> }
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <button class="btn btn-secondary" type="button" (click)="modal.hide()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Component, inject, signal, ViewChild, ElementRef, OnInit, AfterViewInit } from '@angular/core';
-import { EmpresasJson } from '../../servicios/empresas-json';
+import { EmpresasJson } from '../../../services/empresas-json';
 import { Empresa } from '../../../models/Empresa';
 import { Validators as validators } from '@angular/forms';
 import { FormGroup, ReactiveFormsModule, FormBuilder } from '@angular/forms';

@@ -12,7 +12,6 @@ import { ServiciosJson } from '../../../services/servicios-json';
 import { AlertaMensaje } from '../../shared/alerta-mensaje/alerta-mensaje';
 import { CardGeneral } from '../../shared/card-general/card-general';
 
-// bootstrap se carga desde index.html, aquí solo se le hace referencia
 declare const bootstrap: any;
 
 type Aviso = { tipo: 'exito' | 'error'; texto: string };
@@ -41,12 +40,12 @@ export class CrudPaquete implements OnInit, AfterViewInit {
     );
   });
 
-  // Computed: servicios que se pueden elegir (los no disponibles solo se muestran si ya estaban elegidos)
+  // Computed: servicios que se pueden elegir
   serviciosDisponibles = computed(() =>
     this.servicios().filter((s) => s.disponible || this.serviciosElegidos().includes(String(s.id))),
   );
 
-  // Computed: total referencial, se recalcula solo al marcar o desmarcar servicios
+  // Computed: total estimado
   total = computed(() => this.paquetesApi.calcularTotal(this.serviciosElegidos(), this.servicios()));
 
   private paquetesApi = inject(PaquetesJson);
@@ -77,7 +76,7 @@ export class CrudPaquete implements OnInit, AfterViewInit {
     this.modal = new bootstrap.Modal(this.modalElement().nativeElement);
   }
 
-  // Validador propio: la fecha del evento no puede ser anterior a hoy
+  // Validador para la fecha
   fechaNoPasada = (control: AbstractControl): ValidationErrors | null =>
     control.value && control.value < this.hoy ? { fechaPasada: true } : null;
 
@@ -104,7 +103,7 @@ export class CrudPaquete implements OnInit, AfterViewInit {
     setTimeout(() => this.aviso.set(null), 5000);
   }
 
-  // Devuelve el mensaje de error de un campo, o '' si no hay error
+  // Devuelve el mensaje de error de un campo
   mensajeError(campo: string): string {
     const c = this.formPaquete.get(campo);
     if (!c || !c.errors || !c.touched) return '';

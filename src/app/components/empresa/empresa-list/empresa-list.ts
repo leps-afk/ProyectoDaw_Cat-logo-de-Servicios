@@ -1,6 +1,6 @@
 import { Component, signal, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EmpresasJson } from '../../servicios/empresas-json';
+import { EmpresasJson } from '../../../services/empresas-json';
 import { Empresa } from '../../../models/Empresa';
 import { CardGeneral } from '../../shared/card-general/card-general';
 import { RouterLink } from '@angular/router';

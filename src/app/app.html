@@ -1,1 +1,15 @@
+<!-- Menú de navegación (Bootstrap): permite pasar entre las partes de las 3 personas -->
+<nav class="navbar navbar-expand navbar-dark bg-dark mb-3">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/empresas">Grupo 6</a>
+    <div class="navbar-nav">
+      <a class="nav-link" routerLink="/empresas" routerLinkActive="active">Empresas</a>
+      <a class="nav-link" routerLink="/catalogo-servicios" routerLinkActive="active">Catálogo de servicios</a>
+      <a class="nav-link" routerLink="/crud-servicios" routerLinkActive="active">Servicios</a>
+      <a class="nav-link" routerLink="/crud-paquete" routerLinkActive="active">Paquetes</a>
+      <a class="nav-link" routerLink="/crud-pedidos" routerLinkActive="active">Pedidos</a>
+    </div>
+  </div>
+</nav>
+
 <router-outlet></router-outlet>

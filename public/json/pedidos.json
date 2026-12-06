@@ -1,0 +1,31 @@
+{
+  "pedidos": [
+    {
+      "id": "1",
+      "paqueteId": "1",
+      "empresaId": "1",
+      "fechaEvento": "2027-02-13",
+      "estado": "pendiente",
+      "requiereAnticipo": true,
+      "observaciones": "Confirmar horario de ingreso y decoración antes del evento."
+    },
+    {
+      "id": "2",
+      "paqueteId": "3",
+      "empresaId": "2",
+      "fechaEvento": "2027-01-09",
+      "estado": "confirmado",
+      "requiereAnticipo": false,
+      "observaciones": "Cliente confirmó los servicios seleccionados."
+    },
+    {
+      "paqueteId": "5",
+      "empresaId": "1",
+      "fechaEvento": "2026-12-06",
+      "estado": "pendiente",
+      "requiereAnticipo": true,
+      "observaciones": "CONFIRMAR DETALLES",
+      "id": "ntPKDKm"
+    }
+  ]
+}

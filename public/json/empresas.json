@@ -2,36 +2,39 @@
   "empresas": [
     {
       "id": "1",
-      "nombre": "Empresa A",
+      "nombre": "TISA",
       "ruc": "12345678901",
       "correo": "info@empresaA.com",
       "telefono": "555-1234",
-      "direccion": "Calle Falsa 123",
-      "descripcion": "Descripción de la Empresa A",
+      "direccion": "Bilbao, España",
+      "descripcion": "Organización de congresos, eventos corporativos, logística, azafatas y recepción.",
       "redSocial": "https://www.facebook.com/empresaA",
-      "estado": true
+      "estado": true,
+      "imagen": "/imagenes/tisa.jpg"
     },
     {
       "id": "2",
-      "nombre": "Empresa B",
+      "nombre": "Imagic Group",
       "ruc": "09876543210",
       "correo": "info@empresaB.com",
       "telefono": "555-5678",
       "direccion": "Avenida Siempre Viva 456",
-      "descripcion": "Descripción de la Empresa B",
+      "descripcion": "Organización de eventos, comunicación corporativa y producción visual para marcas.",
       "redSocial": "https://www.twitter.com/empresaB",
-      "estado": true
+      "estado": true,
+      "imagen": "/imagenes/Imagic grroup.png"
     },
     {
       "id": "3",
-      "nombre": "Empresa C",
+      "nombre": "Novelty Spain",
       "ruc": "0993456789001",
       "correo": "produccionesdj@gmail.com",
       "telefono": "0976543210",
-      "direccion": "Samborondón, Ecuador",
-      "descripcion": "Servicios de música, sonido e iluminación para eventos.",
+      "direccion": "España",
+      "descripcion": "Soluciones audiovisuales, sonido, iluminación, video y pantallas LED para eventos.",
       "redSocial": "@produccionesdj",
-      "estado": false
+      "estado": false,
+      "imagen": "/imagenes/noelty.jpeg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

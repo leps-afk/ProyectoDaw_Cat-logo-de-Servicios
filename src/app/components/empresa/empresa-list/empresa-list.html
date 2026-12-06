@@ -3,22 +3,23 @@
   <h2>Nuestras empresas aliadas</h2>
   <p>Revisa las opciones disponibles, compara sus servicios y elige la ideal para tu celebración</p>
 
-
-
   <div class="d-flex justify-content-end mb-3">
     <a routerLink="/administrar-empresas" class="btn-principal">
       Administrar empresas
     </a>
   </div>
+
   <div class="row g-4">
 
     @for (empresa of empresas(); track empresa.id) {
       <div class="col-md-4">
 
         <app-card-general
+          class="card-empresa"
           [titulo]="empresa.nombre"
           [subtitulo]="empresa.direccion"
           [detalle]="empresa.descripcion"
+          [imagen]="empresa.imagen || null"
           [etiqueta]="empresa.estado ? 'Activa' : 'Inactiva'"
           [etiquetaActiva]="empresa.estado">
         </app-card-general>

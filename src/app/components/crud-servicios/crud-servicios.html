@@ -1,0 +1,142 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Gestión de servicios</h2>
+    <button class="btn btn-primary" (click)="openNew()">Nuevo servicio</button>
+  </div>
+
+  @if (aviso(); as a) {
+    <app-alerta-mensaje [tipo]="a.tipo" [mensaje]="a.texto" (cerrar)="aviso.set(null)" />
+  }
+
+  <input type="text" class="form-control mb-3" placeholder="Buscar por nombre, categoría o empresa..."
+         #busq (keyup)="busqueda.set(busq.value)" />
+
+  <table class="table table-striped table-bordered table-hover">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Empresa</th>
+        <th>Disponible</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of serviciosFiltrados(); track s.id) {
+        <tr>
+          <td>{{ s.nombre }}</td>
+          <td>{{ s.categoria }}</td>
+          <td>{{ s.precio | currency: 'USD' }}</td>
+          <td>{{ s.empresaNombre }}</td>
+          <td>{{ s.disponible ? 'Sí' : 'No' }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm me-2" (click)="openEdit(s)">
+              <i class="fa-solid fa-edit"></i> Editar
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="eliminar(s)">
+              <i class="fa-solid fa-trash"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="text-center">No hay servicios para mostrar.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL DEL FORMULARIO -->
+<div class="modal fade" tabindex="-1" #modalServicio>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingId ? 'Editar servicio' : 'Nuevo servicio' }}</h5>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="modal.hide()"></button>
+      </div>
+
+      <form [formGroup]="formServicio" (ngSubmit)="guardar()">
+        <div class="modal-body">
+          @if (avisoForm(); as af) {
+            <app-alerta-mensaje [tipo]="af.tipo" [mensaje]="af.texto" (cerrar)="avisoForm.set(null)" />
+          }
+
+          <!-- NOMBRE (texto) -->
+          <div class="mb-3">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input id="nombre" type="text" class="form-control" formControlName="nombre"
+                   [class.is-invalid]="mensajeError('nombre')" />
+            @if (mensajeError('nombre'); as msg) {
+              <div class="text-danger small">{{ msg }}</div>
+            }
+          </div>
+
+          <!-- CATEGORÍA (combo) -->
+          <div class="mb-3">
+            <label class="form-label" for="categoria">Categoría</label>
+            <select id="categoria" class="form-select" formControlName="categoria"
+                    [class.is-invalid]="mensajeError('categoria')">
+              <option value="">Seleccione...</option>
+              @for (c of categorias; track c) {
+                <option [value]="c">{{ c }}</option>
+              }
+            </select>
+            @if (mensajeError('categoria'); as msg) {
+              <div class="text-danger small">{{ msg }}</div>
+            }
+          </div>
+
+          <!-- PRECIO (número) -->
+          <div class="mb-3">
+            <label class="form-label" for="precio">Precio (USD)</label>
+            <input id="precio" type="number" step="0.01" class="form-control" formControlName="precio"
+                   [class.is-invalid]="mensajeError('precio')" />
+            @if (mensajeError('precio'); as msg) {
+              <div class="text-danger small">{{ msg }}</div>
+            }
+          </div>
+
+          <!-- EMPRESA (combo) -->
+          <div class="mb-3">
+            <label class="form-label" for="empresaId">Empresa</label>
+            <select id="empresaId" class="form-select" formControlName="empresaId"
+                    [class.is-invalid]="mensajeError('empresaId')">
+              <option value="">Seleccione...</option>
+              @for (e of empresas(); track e.id) {
+                <option [value]="e.id">{{ e.nombre }}</option>
+              }
+            </select>
+            @if (mensajeError('empresaId'); as msg) {
+              <div class="text-danger small">{{ msg }}</div>
+            }
+          </div>
+
+          <!-- DISPONIBLE (checkbox) -->
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" formControlName="disponible" id="disponible" />
+            <label class="form-check-label" for="disponible">Disponible</label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <button class="btn btn-secondary" type="button" (click)="modal.hide()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- VENTANA DE CONFIRMACIÓN PARA ELIMINAR (Angular Material) -->
+<ng-template #confirmDialog let-data>
+  <h2 mat-dialog-title>Eliminar servicio</h2>
+  <mat-dialog-content>
+    <p>¿Está seguro de eliminar el servicio "{{ data.nombre }}"? Esta acción no se puede deshacer.</p>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button class="btn btn-secondary me-2" [mat-dialog-close]="false">Cancelar</button>
+    <button class="btn btn-danger" [mat-dialog-close]="true" cdkFocusInitial>Eliminar</button>
+  </mat-dialog-actions>
+</ng-template>

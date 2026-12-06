@@ -1,0 +1,12 @@
+{
+  "servicios": [
+    { "id": "1", "nombre": "Salón Cristal 150 personas", "categoria": "Salón", "precio": 850, "empresaId": "1", "disponible": true },
+    { "id": "2", "nombre": "Salón Jardín al aire libre", "categoria": "Salón", "precio": 600, "empresaId": "2", "disponible": true },
+    { "id": "3", "nombre": "Mantelería blanca y cubresillas", "categoria": "Mantelería", "precio": 120, "empresaId": "1", "disponible": true },
+    { "id": "4", "nombre": "Mantelería de gala dorada", "categoria": "Mantelería", "precio": 180, "empresaId": "3", "disponible": false },
+    { "id": "5", "nombre": "DJ con sonido e iluminación", "categoria": "Música", "precio": 300, "empresaId": "2", "disponible": true },
+    { "id": "6", "nombre": "Banda en vivo 4 integrantes", "categoria": "Música", "precio": 550, "empresaId": "3", "disponible": true },
+    { "id": "7", "nombre": "Show de payasos y juegos", "categoria": "Animación", "precio": 150, "empresaId": "1", "disponible": true },
+    { "id": "8", "nombre": "Decoración con globos y arco", "categoria": "Decoración", "precio": 200, "empresaId": "2", "disponible": true }
+  ]
+}

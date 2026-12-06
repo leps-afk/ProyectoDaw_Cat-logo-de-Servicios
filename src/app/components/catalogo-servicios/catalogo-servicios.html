@@ -5,7 +5,7 @@
     <app-alerta-mensaje tipo="error" [mensaje]="error()" (cerrar)="error.set('')" />
   }
 
-  <!-- Filtro por categoría -->
+  
   <div class="d-flex flex-wrap gap-2 mb-4">
     @for (c of categorias; track c) {
       <button class="btn" [class.btn-primary]="categoriaSel() === c"

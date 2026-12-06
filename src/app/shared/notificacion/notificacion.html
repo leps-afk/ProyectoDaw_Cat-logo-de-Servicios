@@ -1,6 +1,0 @@
-@if (notificacionService.mensaje(); as mensaje) {
-  <div class="notificacion" [class.error]="mensaje.tipo === 'error'" role="alert" aria-live="polite">
-    <span>{{ mensaje.texto }}</span>
-    <button type="button" aria-label="Cerrar notificación" (click)="notificacionService.cerrar()">×</button>
-  </div>
-}

@@ -1,0 +1,22 @@
+mat-card {
+  --mat-card-outlined-container-color: #C3E8BD;
+  --mat-card-outlined-outline-color: #8EB897;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.etiqueta-ok {
+  background-color: #5B7553;
+  color: #ffffff;
+}
+
+.etiqueta-no {
+  background-color: #dee2e6;
+  color: #040403;
+}

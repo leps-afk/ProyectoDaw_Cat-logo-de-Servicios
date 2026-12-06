@@ -29,12 +29,14 @@
 
 <!-- Alerta de mensaje -->
   @if (mostrarAlerta()) {
+  <div class="contenedor-alerta">
     <app-alerta-mensaje
       [tipo]="tipoAlerta()"
       [mensaje]="mensajeAlerta()"
       (cerrar)="mostrarAlerta.set(false)">
     </app-alerta-mensaje>
-  }
+  </div>
+}
 
   <!-- Buscador -->
   <div class="row mb-3">

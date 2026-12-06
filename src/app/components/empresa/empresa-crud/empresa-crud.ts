@@ -65,6 +65,8 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
     this.tipoAlerta.set('exito');
     this.mensajeAlerta.set(mensaje);
     this.mostrarAlerta.set(true);
+
+    
   }
 
   // Inicializar formulario
@@ -167,23 +169,40 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
     const data = this.formEmpresa.value;
 
     if (this.editingId != null) {
+
       const dataConId = {
         ...data,
         id: this.editingId
       };
 
-      this.miservicio.updateEmpresa(dataConId).subscribe(() => {
-        this.mostrarMensaje('Empresa actualizada correctamente');
-        this.cargarEmpresas();
+      this.miservicio.updateEmpresa(dataConId).subscribe({
+        next: () => {
+          this.modalRef.hide();
+          this.mostrarMensaje('Empresa actualizada correctamente');
+          this.cargarEmpresas();
+        },
+        error: () => {
+          this.tipoAlerta.set('error');
+          this.mensajeAlerta.set('No se pudo actualizar la empresa');
+          this.mostrarAlerta.set(true);
+        }
       });
 
     } else {
-      this.miservicio.addEmpresa(data).subscribe(() => {
-        this.mostrarMensaje('Empresa registrada correctamente');
-        this.cargarEmpresas();
-      });
-    }
 
-    this.modalRef.hide();
+      this.miservicio.addEmpresa(data).subscribe({
+        next: () => {
+          this.modalRef.hide();
+          this.mostrarMensaje('Empresa registrada correctamente');
+          this.cargarEmpresas();
+        },
+        error: () => {
+          this.tipoAlerta.set('error');
+          this.mensajeAlerta.set('No se pudo registrar la empresa');
+          this.mostrarAlerta.set(true);
+        }
+      });
+
+    }
   }
 }

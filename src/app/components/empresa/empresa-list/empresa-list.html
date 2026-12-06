@@ -14,19 +14,83 @@
     @for (empresa of empresas(); track empresa.id) {
       <div class="col-md-4">
 
-        <app-card-general
-          class="card-empresa"
-          [titulo]="empresa.nombre"
-          [subtitulo]="empresa.direccion"
-          [detalle]="empresa.descripcion"
-          [imagen]="empresa.imagen || null"
-          [etiqueta]="empresa.estado ? 'Activa' : 'Inactiva'"
-          [etiquetaActiva]="empresa.estado">
-        </app-card-general>
+        <div
+          role="button"
+          tabindex="0"
+          class="h-100"
+          style="cursor: pointer;"
+          (click)="verDetalle(empresa)"
+          (keydown.enter)="verDetalle(empresa)">
+          <app-card-general
+            class="card-empresa"
+            [titulo]="empresa.nombre"
+            [subtitulo]="empresa.direccion"
+            [detalle]="empresa.descripcion"
+            [imagen]="empresa.imagen || null"
+            [etiqueta]="empresa.estado ? 'Activa' : 'Inactiva'"
+            [etiquetaActiva]="empresa.estado">
+          </app-card-general>
+        </div>
 
       </div>
     }
 
   </div>
 
+</div>
+
+<!-- MODAL DE DETALLE DE EMPRESA -->
+<div class="modal fade" id="detalleEmpresaModal" tabindex="-1" #detalleEmpresaModalRef>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      @if (empresaSeleccionada(); as emp) {
+        <div class="modal-header">
+          <h5 class="modal-title">{{ emp.nombre }}</h5>
+          <button type="button" class="btn-close" (click)="cerrarDetalle()" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body">
+          @if (emp.imagen) {
+            <img
+              [src]="emp.imagen"
+              [alt]="emp.nombre"
+              class="w-100 rounded mb-3"
+              style="max-height: 200px; object-fit: cover;">
+          }
+
+          <p class="mb-2">
+            <strong>Estado:</strong> {{ emp.estado ? 'Activa' : 'Inactiva' }}
+          </p>
+          <p class="mb-2">
+            <strong>Teléfono:</strong> {{ emp.telefono }}
+          </p>
+          <p class="mb-2">
+            <strong>Correo:</strong> {{ emp.correo }}
+          </p>
+          <p class="mb-2">
+            <strong>Dirección:</strong> {{ emp.direccion }}
+          </p>
+          <p class="mb-2">
+            <strong>RUC:</strong> {{ emp.ruc }}
+          </p>
+          @if (emp.redSocial) {
+            <p class="mb-2">
+              <strong>Red social:</strong> {{ emp.redSocial }}
+            </p>
+          }
+          <p class="mb-0">
+            <strong>Descripción:</strong> {{ emp.descripcion }}
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cerrarDetalle()">
+            Cerrar
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
 </div>

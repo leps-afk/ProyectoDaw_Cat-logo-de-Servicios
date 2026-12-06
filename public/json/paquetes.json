@@ -1,0 +1,85 @@
+{
+  "paquetes": [
+    {
+      "id": "1",
+      "cliente": "María Fernanda Salazar",
+      "tipoEvento": "Boda",
+      "numInvitados": 120,
+      "fechaEvento": "2027-02-13",
+      "serviciosIds": [
+        "1",
+        "3",
+        "5",
+        "8"
+      ],
+      "total": 1470
+    },
+    {
+      "id": "2",
+      "cliente": "Corporación Andina SA",
+      "tipoEvento": "Evento corporativo",
+      "numInvitados": 80,
+      "fechaEvento": "2026-12-18",
+      "serviciosIds": [
+        "2",
+        "5"
+      ],
+      "total": 900
+    },
+    {
+      "id": "3",
+      "cliente": "Luis Alberto Mendoza",
+      "tipoEvento": "Cumpleaños",
+      "numInvitados": 40,
+      "fechaEvento": "2027-01-09",
+      "serviciosIds": [
+        "2",
+        "5",
+        "7",
+        "8"
+      ],
+      "total": 1250
+    },
+    {
+      "id": "4",
+      "cliente": "Daniela Vera Cedeño",
+      "tipoEvento": "Quinceañera",
+      "numInvitados": 150,
+      "fechaEvento": "2027-03-06",
+      "serviciosIds": [
+        "1",
+        "3",
+        "6",
+        "8"
+      ],
+      "total": 1720
+    },
+    {
+      "id": "5",
+      "cliente": "Colegio San José",
+      "tipoEvento": "Graduación",
+      "numInvitados": 200,
+      "fechaEvento": "2027-07-17",
+      "serviciosIds": [
+        "1",
+        "3",
+        "6"
+      ],
+      "total": 1520
+    },
+    {
+      "id": "6",
+      "cliente": "Gabriela Torres",
+      "tipoEvento": "Baby shower",
+      "numInvitados": 30,
+      "fechaEvento": "2027-01-23",
+      "serviciosIds": [
+        "2",
+        "7",
+        "8"
+      ],
+      "total": 950
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

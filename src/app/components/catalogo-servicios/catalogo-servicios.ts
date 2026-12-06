@@ -18,7 +18,7 @@ export class CatalogoServicios implements OnInit {
   categoriaSel = signal('Todas');
   error = signal('');
 
-  // Servicios con el nombre de su empresa, filtrados por la categoría elegida
+  // Servicios con el nombre de la empresa, filtrados por la categoría elegida
   serviciosFiltrados = computed(() => {
     const cat = this.categoriaSel();
     return this.servicios()

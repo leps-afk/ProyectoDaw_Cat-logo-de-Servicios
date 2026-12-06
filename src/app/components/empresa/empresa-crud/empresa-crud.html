@@ -1,8 +1,7 @@
-
 <div class="container py-4">
 
   <!-- Encabezado -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-4 gap-3">
     <div>
       <h2 class="titulo">Empresas</h2>
       <p class="texto-secundario">
@@ -10,33 +9,28 @@
       </p>
     </div>
 
-    <div class="d-flex gap-2">
-      <a routerLink="/empresas" class="btn-principal">
+    <div class="d-flex align-items-center gap-2 flex-nowrap">
+      <a routerLink="/empresas" class="btn-principal text-decoration-none text-nowrap">
         Volver al listado
       </a>
-    </div>  
-    
 
-
-    <button mat-raised-button class="btn-principal" (click)="openNew()">
-      <mat-icon>add</mat-icon>
-      Nueva empresa
-    </button>
-
-      
+      <button mat-raised-button type="button" class="btn-principal text-nowrap" (click)="openNew()">
+        <mat-icon>add</mat-icon>
+        Nueva empresa
+      </button>
+    </div>
   </div>
 
-
-<!-- Alerta de mensaje -->
+  <!-- Alerta de mensaje -->
   @if (mostrarAlerta()) {
-  <div class="contenedor-alerta">
-    <app-alerta-mensaje
-      [tipo]="tipoAlerta()"
-      [mensaje]="mensajeAlerta()"
-      (cerrar)="mostrarAlerta.set(false)">
-    </app-alerta-mensaje>
-  </div>
-}
+    <div class="contenedor-alerta">
+      <app-alerta-mensaje
+        [tipo]="tipoAlerta()"
+        [mensaje]="mensajeAlerta()"
+        (cerrar)="cerrarAlerta()">
+      </app-alerta-mensaje>
+    </div>
+  }
 
   <!-- Buscador -->
   <div class="row mb-3">
@@ -317,7 +311,7 @@
           <button
             class="btn btn-secondary"
             type="button"
-            (click)="modalRef.hide()">
+            (click)="modalRef?.hide()">
             Cancelar
           </button>
         </div>

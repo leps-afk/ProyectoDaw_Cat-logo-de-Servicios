@@ -35,6 +35,17 @@
       "redSocial": "@produccionesdj",
       "estado": false,
       "imagen": "/imagenes/noelty.jpeg"
+    },
+    {
+      "nombre": "sdsdsds",
+      "ruc": "1222132132112",
+      "correo": "leps19112003@gmail.com",
+      "telefono": "9398659679",
+      "direccion": "dfdf",
+      "descripcion": "ewwew",
+      "redSocial": "",
+      "estado": true,
+      "id": "cew3rlJRFZU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -69,6 +69,12 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
     
   }
 
+  // Cerrar alerta
+  cerrarAlerta() {
+    console.log('Se ejecutó el evento de cerrar');
+    this.mostrarAlerta.set(false);
+  }
+
   // Inicializar formulario
   initForm() {
     this.formEmpresa = this.formBuilder.group({

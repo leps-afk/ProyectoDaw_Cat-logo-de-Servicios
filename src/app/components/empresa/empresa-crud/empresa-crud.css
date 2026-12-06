@@ -39,6 +39,16 @@ mat-form-field {
   font-family: 'Poppins', sans-serif;
 }
 
+.contenedor-alerta {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 350px;
+  max-width: calc(100% - 40px);
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
 /* TABLA */
 table {
   width: 100%;

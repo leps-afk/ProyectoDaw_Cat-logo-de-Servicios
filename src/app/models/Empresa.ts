@@ -8,4 +8,7 @@ export interface Empresa{
     descripcion: string;
     redSocial: string;
     estado: boolean;
+    imagen?: string;
+
+
 }

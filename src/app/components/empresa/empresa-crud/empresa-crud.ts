@@ -130,12 +130,19 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
 
   // Eliminar empresa
   delete(empresa: Empresa) {
-    const confirmado = confirm(`Estas seguro de eliminar la empresa ${empresa.nombre}?`);
+    const confirmado = confirm(`¿Estás seguro de eliminar la empresa ${empresa.nombre}?`);
 
     if (confirmado) {
-      this.miservicio.deleteEmpresa(empresa.id!).subscribe(() => {
-        this.mostrarMensaje('Empresa eliminada correctamente');
-        this.cargarEmpresas();
+      this.miservicio.deleteEmpresa(empresa.id!).subscribe({
+        next: () => {
+          this.mostrarMensaje('Empresa eliminada correctamente');
+          this.cargarEmpresas();
+        },
+        error: () => {
+          this.tipoAlerta.set('error');
+          this.mensajeAlerta.set('No se pudo eliminar la empresa');
+          this.mostrarAlerta.set(true);
+        }
       });
     }
   }

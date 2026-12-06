@@ -1,0 +1,38 @@
+{
+  "empresas": [
+    {
+      "id": "1",
+      "nombre": "Empresa A",
+      "ruc": "12345678901",
+      "correo": "info@empresaA.com",
+      "telefono": "555-1234",
+      "direccion": "Calle Falsa 123",
+      "descripcion": "Descripción de la Empresa A",
+      "redSocial": "https://www.facebook.com/empresaA",
+      "estado": true
+    },
+    {
+      "id": "2",
+      "nombre": "Empresa B",
+      "ruc": "09876543210",
+      "correo": "info@empresaB.com",
+      "telefono": "555-5678",
+      "direccion": "Avenida Siempre Viva 456",
+      "descripcion": "Descripción de la Empresa B",
+      "redSocial": "https://www.twitter.com/empresaB",
+      "estado": true
+    },
+    {
+      "id": "3",
+      "nombre": "Empresa C",
+      "ruc": "0993456789001",
+      "correo": "produccionesdj@gmail.com",
+      "telefono": "0976543210",
+      "direccion": "Samborondón, Ecuador",
+      "descripcion": "Servicios de música, sonido e iluminación para eventos.",
+      "redSocial": "@produccionesdj",
+      "estado": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

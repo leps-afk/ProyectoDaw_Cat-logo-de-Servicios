@@ -1,0 +1,165 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Gestión de paquetes</h2>
+    <button class="btn btn-primary" (click)="openNew()">Nuevo paquete</button>
+  </div>
+
+  <!-- Componente reutilizable: alerta de éxito o error -->
+  @if (aviso(); as a) {
+    <app-alerta-mensaje [tipo]="a.tipo" [mensaje]="a.texto" (cerrar)="aviso.set(null)" />
+  }
+
+  <!-- Búsqueda solo por cliente o tipo de evento -->
+  <input type="text" class="form-control mb-3" placeholder="Buscar por cliente o tipo de evento..."
+         #busq (keyup)="busqueda.set(busq.value)" />
+
+  <table class="table table-striped table-bordered table-hover">
+    <thead class="encabezado-tabla">
+      <tr>
+        <th>Cliente</th>
+        <th>Evento</th>
+        <th>Fecha</th>
+        <th>Invitados</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of paquetesFiltrados(); track p.id) {
+        <tr>
+          <td>{{ p.cliente }}</td>
+          <td>{{ p.tipoEvento }}</td>
+          <td>{{ p.fechaEvento | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ p.numInvitados }}</td>
+          <td>{{ p.total | currency: 'USD' }}</td>
+          <td>
+            <a class="btn btn-outline-primary btn-sm me-2" [routerLink]="['/detalle-presupuesto', p.id]">
+              <i class="fa-solid fa-eye"></i> Ver presupuesto
+            </a>
+            <button class="btn btn-primary btn-sm me-2" (click)="openEdit(p)">
+              <i class="fa-solid fa-edit"></i> Editar
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="eliminar(p)">
+              <i class="fa-solid fa-trash"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="text-center">No hay paquetes para mostrar.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL DEL FORMULARIO -->
+<div class="modal fade" tabindex="-1" #modalPaquete>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingId ? 'Editar paquete' : 'Nuevo paquete' }}</h5>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="modal.hide()"></button>
+      </div>
+
+      <form [formGroup]="formPaquete" (ngSubmit)="guardar()">
+        <div class="modal-body">
+          @if (avisoForm(); as af) {
+            <app-alerta-mensaje [tipo]="af.tipo" [mensaje]="af.texto" (cerrar)="avisoForm.set(null)" />
+          }
+
+          <div class="row">
+            <!-- Campo cliente -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="cliente">Cliente</label>
+              <input id="cliente" type="text" class="form-control" formControlName="cliente"
+                     [class.is-invalid]="mensajeError('cliente')" />
+              @if (mensajeError('cliente'); as msg) {
+                <div class="text-danger small">{{ msg }}</div>
+              }
+            </div>
+
+            <!-- Campo tipo de evento -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="tipoEvento">Tipo de evento</label>
+              <select id="tipoEvento" class="form-select" formControlName="tipoEvento"
+                      [class.is-invalid]="mensajeError('tipoEvento')">
+                <option value="">Seleccione...</option>
+                @for (t of tiposEvento; track t) {
+                  <option [value]="t">{{ t }}</option>
+                }
+              </select>
+              @if (mensajeError('tipoEvento'); as msg) {
+                <div class="text-danger small">{{ msg }}</div>
+              }
+            </div>
+
+            <!-- Campo número de invitados -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="numInvitados">Número de invitados</label>
+              <input id="numInvitados" type="number" class="form-control" formControlName="numInvitados"
+                     [class.is-invalid]="mensajeError('numInvitados')" />
+              @if (mensajeError('numInvitados'); as msg) {
+                <div class="text-danger small">{{ msg }}</div>
+              }
+            </div>
+
+            <!-- Campo fecha del evento -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="fechaEvento">Fecha del evento</label>
+              <input id="fechaEvento" type="date" class="form-control" formControlName="fechaEvento"
+                     [min]="hoy" [class.is-invalid]="mensajeError('fechaEvento')" />
+              @if (mensajeError('fechaEvento'); as msg) {
+                <div class="text-danger small">{{ msg }}</div>
+              }
+            </div>
+          </div>
+
+          <!-- Campo servicios elegidos -->
+          <div class="mb-3">
+            <label class="form-label">Servicios elegidos</label>
+            @for (s of serviciosDisponibles(); track s.id) {
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [id]="'servicio' + s.id"
+                       [checked]="estaMarcado(s.id!)"
+                       (change)="alternarServicio(s.id!, $any($event.target).checked)" />
+                <label class="form-check-label" [attr.for]="'servicio' + s.id">
+                  {{ s.nombre }} · {{ s.categoria }} · {{ s.precio | currency: 'USD' }}
+                  @if (!s.disponible) { (no disponible) }
+                </label>
+              </div>
+            } @empty {
+              <p class="small">No hay servicios para elegir. Verifique que el servidor JSON esté encendido.</p>
+            }
+            @if (sinServicios()) {
+              <div class="text-danger small">Elija al menos un servicio.</div>
+            }
+          </div>
+
+          <!-- Componente reutilizable: card con el total referencial -->
+          <app-card-general
+            titulo="Total referencial"
+            [subtitulo]="serviciosElegidos().length + ' servicio(s) elegido(s)'"
+            [detalle]="'Total: ' + (total() | currency: 'USD')" />
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <button class="btn btn-secondary" type="button" (click)="modal.hide()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- VENTANA DE CONFIRMACIÓN PARA ELIMINAR (Angular Material) -->
+<ng-template #confirmDialog let-data>
+  <h2 mat-dialog-title>Eliminar paquete</h2>
+  <mat-dialog-content>
+    <p>¿Está seguro de eliminar el paquete de "{{ data.cliente }}"? Esta acción no se puede deshacer.</p>
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button class="btn btn-secondary me-2" [mat-dialog-close]="false">Cancelar</button>
+    <button class="btn btn-danger" [mat-dialog-close]="true" cdkFocusInitial>Eliminar</button>
+  </mat-dialog-actions>
+</ng-template>

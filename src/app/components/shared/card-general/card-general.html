@@ -1,0 +1,21 @@
+<mat-card appearance="outlined" class="h-100">
+  @if (imagen()) {
+    <img mat-card-image [src]="imagen()" [alt]="titulo()" />
+  }
+  <mat-card-header>
+    <mat-card-title>{{ titulo() }}</mat-card-title>
+    @if (subtitulo()) {
+      <mat-card-subtitle>{{ subtitulo() }}</mat-card-subtitle>
+    }
+  </mat-card-header>
+  <mat-card-content>
+    @if (detalle()) {
+      <p class="mt-2">{{ detalle() }}</p>
+    }
+    @if (etiqueta()) {
+      <span class="etiqueta" [class.etiqueta-ok]="etiquetaActiva()" [class.etiqueta-no]="!etiquetaActiva()">
+        {{ etiqueta() }}
+      </span>
+    }
+  </mat-card-content>
+</mat-card>

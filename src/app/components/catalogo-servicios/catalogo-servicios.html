@@ -1,0 +1,34 @@
+<div class="container-fluid">
+  <h2 class="mb-3">Catálogo de servicios</h2>
+
+  @if (error()) {
+    <app-alerta-mensaje tipo="error" [mensaje]="error()" (cerrar)="error.set('')" />
+  }
+
+  <!-- Filtro por categoría -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    @for (c of categorias; track c) {
+      <button class="btn" [class.btn-primary]="categoriaSel() === c"
+              [class.btn-secondary]="categoriaSel() !== c" (click)="categoriaSel.set(c)">
+        {{ c }}
+      </button>
+    }
+  </div>
+
+  @if (serviciosFiltrados().length === 0) {
+    <p>No hay servicios para mostrar en esta categoría.</p>
+  } @else {
+    <div class="row g-3">
+      @for (s of serviciosFiltrados(); track s.id) {
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+          <app-card-general
+            [titulo]="s.nombre"
+            [subtitulo]="s.categoria + ' · ' + s.empresaNombre"
+            [detalle]="'Precio referencial: ' + (s.precio | currency: 'USD')"
+            [etiqueta]="s.disponible ? 'Disponible' : 'No disponible'"
+            [etiquetaActiva]="s.disponible" />
+        </div>
+      }
+    </div>
+  }
+</div>

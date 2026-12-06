@@ -1,0 +1,326 @@
+
+<div class="container py-4">
+
+  <!-- Encabezado -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="titulo">Empresas</h2>
+      <p class="texto-secundario">
+        Mantén actualizada la información de los organizadores y proveedores.
+      </p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <a routerLink="/empresas" class="btn-principal">
+        Volver al listado
+      </a>
+    </div>  
+    
+
+
+    <button mat-raised-button class="btn-principal" (click)="openNew()">
+      <mat-icon>add</mat-icon>
+      Nueva empresa
+    </button>
+
+      
+  </div>
+
+
+<!-- Alerta de mensaje -->
+  @if (mostrarAlerta()) {
+    <app-alerta-mensaje
+      [tipo]="tipoAlerta()"
+      [mensaje]="mensajeAlerta()"
+      (cerrar)="mostrarAlerta.set(false)">
+    </app-alerta-mensaje>
+  }
+
+  <!-- Buscador -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Buscar empresa</mat-label>
+        <input
+          matInput
+          placeholder="Escribe el nombre de la empresa"
+          #busqueda
+          (input)="search(busqueda)"
+        >
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- Tabla de empresas -->
+  <div class="table-responsive">
+    <table mat-table [dataSource]="empresas()" class="w-100">
+
+      <!-- Nombre -->
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef>Empresa</th>
+        <td mat-cell *matCellDef="let empresa">
+          {{ empresa.nombre }}
+        </td>
+      </ng-container>
+
+      <!-- RUC -->
+      <ng-container matColumnDef="ruc">
+        <th mat-header-cell *matHeaderCellDef>RUC</th>
+        <td mat-cell *matCellDef="let empresa">
+          {{ empresa.ruc }}
+        </td>
+      </ng-container>
+
+      <!-- Correo -->
+      <ng-container matColumnDef="correo">
+        <th mat-header-cell *matHeaderCellDef>Correo</th>
+        <td mat-cell *matCellDef="let empresa">
+          {{ empresa.correo }}
+        </td>
+      </ng-container>
+
+      <!-- Teléfono -->
+      <ng-container matColumnDef="telefono">
+        <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+        <td mat-cell *matCellDef="let empresa">
+          {{ empresa.telefono }}
+        </td>
+      </ng-container>
+
+      <!-- Dirección -->
+      <ng-container matColumnDef="direccion">
+        <th mat-header-cell *matHeaderCellDef>Dirección</th>
+        <td mat-cell *matCellDef="let empresa">
+          {{ empresa.direccion }}
+        </td>
+      </ng-container>
+
+      <!-- Estado -->
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef>Estado</th>
+        <td mat-cell *matCellDef="let empresa">
+          {{ empresa.estado ? 'Activa' : 'Inactiva' }}
+        </td>
+      </ng-container>
+
+      <!-- Acciones -->
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let empresa">
+
+          <button
+            type="button"
+            mat-icon-button
+            color="primary"
+            (click)="openEdit(empresa)"
+            aria-label="Editar empresa">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button
+            type="button"
+            mat-icon-button
+            color="warn"
+            (click)="delete(empresa)"
+            aria-label="Eliminar empresa">
+            <mat-icon>delete</mat-icon>
+          </button>
+
+        </td>
+      </ng-container>
+
+      <!-- Filas de la tabla -->
+      <tr mat-header-row *matHeaderRowDef="[
+        'nombre',
+        'ruc',
+        'correo',
+        'telefono',
+        'direccion',
+        'estado',
+        'acciones'
+      ]"></tr>
+
+      <tr mat-row *matRowDef="let row; columns: [
+        'nombre',
+        'ruc',
+        'correo',
+        'telefono',
+        'direccion',
+        'estado',
+        'acciones'
+      ]"></tr>
+
+    </table>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="empresaModal" tabindex="-1" #empresaModalRef>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ editingId !== null ? 'Editar Empresa' : 'Nueva Empresa' }}
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal">
+        </button>
+      </div>
+
+      <!-- Formulario reactivo -->
+      <form [formGroup]="formEmpresa" (ngSubmit)="save()">
+
+        <div class="modal-body">
+
+          <!-- NOMBRE -->
+          <div class="mb-3">
+            <label class="form-label">Nombre de la empresa</label>
+            <input type="text" class="form-control" formControlName="nombre" />
+
+            @let nombre = formEmpresa.get('nombre');
+
+            @if (nombre?.touched && nombre?.invalid) {
+              @if (nombre?.hasError('required')) {
+                <div class="text-danger">El nombre es requerido</div>
+              }
+              @if (nombre?.hasError('minlength')) {
+                <div class="text-danger">La longitud mínima es de 3 caracteres</div>
+              }
+              @if (nombre?.hasError('maxlength')) {
+                <div class="text-danger">La longitud máxima es de 100 caracteres</div>
+              }
+            }
+          </div>
+
+          <!-- RUC -->
+          <div class="mb-3">
+            <label class="form-label">RUC</label>
+            <input type="text" class="form-control" formControlName="ruc" />
+
+            @let ruc = formEmpresa.get('ruc');
+
+            @if (ruc?.touched && ruc?.invalid) {
+              @if (ruc?.hasError('required')) {
+                <div class="text-danger">El RUC es requerido</div>
+              }
+              @if (ruc?.hasError('pattern')) {
+                <div class="text-danger">El RUC debe contener 13 números</div>
+              }
+            }
+          </div>
+
+          <!-- CORREO -->
+          <div class="mb-3">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" formControlName="correo" />
+
+            @let correo = formEmpresa.get('correo');
+
+            @if (correo?.touched && correo?.invalid) {
+              @if (correo?.hasError('required')) {
+                <div class="text-danger">El correo es requerido</div>
+              }
+              @if (correo?.hasError('email')) {
+                <div class="text-danger">Ingrese un correo válido</div>
+              }
+            }
+          </div>
+
+          <!-- TELEFONO -->
+          <div class="mb-3">
+            <label class="form-label">Teléfono</label>
+            <input type="text" class="form-control" formControlName="telefono" />
+
+            @let telefono = formEmpresa.get('telefono');
+
+            @if (telefono?.touched && telefono?.invalid) {
+              @if (telefono?.hasError('required')) {
+                <div class="text-danger">El teléfono es requerido</div>
+              }
+              @if (telefono?.hasError('pattern')) {
+                <div class="text-danger">El teléfono debe contener 10 números</div>
+              }
+            }
+          </div>
+
+          <!-- DIRECCION -->
+          <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" class="form-control" formControlName="direccion" />
+
+            @let direccion = formEmpresa.get('direccion');
+
+            @if (direccion?.touched && direccion?.invalid) {
+              @if (direccion?.hasError('required')) {
+                <div class="text-danger">La dirección es requerida</div>
+              }
+            }
+          </div>
+
+          <!-- DESCRIPCION -->
+          <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea
+              class="form-control"
+              rows="3"
+              formControlName="descripcion">
+            </textarea>
+
+            @let descripcion = formEmpresa.get('descripcion');
+
+            @if (descripcion?.touched && descripcion?.invalid) {
+              @if (descripcion?.hasError('required')) {
+                <div class="text-danger">La descripción es requerida</div>
+              }
+              @if (descripcion?.hasError('minlength')) {
+                <div class="text-danger">La descripción debe tener al menos 5 caracteres</div>
+              }
+            }
+          </div>
+
+          <!-- RED SOCIAL -->
+          <div class="mb-3">
+            <label class="form-label">Red social</label>
+            <input type="text" class="form-control" formControlName="redSocial" />
+          </div>
+
+          <!-- ESTADO -->
+          <div class="form-check mb-3">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              formControlName="estado"
+              id="checkEstado"
+            />
+
+            <label class="form-check-label" for="checkEstado">
+              Empresa activa
+            </label>
+          </div>
+
+        </div>
+
+        <!-- BOTONES -->
+        <div class="modal-footer">
+          <button class="btn btn-principal" type="submit">
+            Guardar
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            type="button"
+            (click)="modalRef.hide()">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

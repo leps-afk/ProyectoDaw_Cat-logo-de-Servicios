@@ -1,0 +1,42 @@
+.menu-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #111827;
+}
+
+.opciones-menu {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.opciones-menu a {
+  text-decoration: none;
+  color: #374151;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.opciones-menu a:hover {
+  background-color: #f3f4f6;
+}
+
+.opciones-menu a.activo {
+  background-color: #dcfce7;
+  color: #166534;
+  font-weight: 600;
+}
+
+.contenido {
+  padding: 20px 24px;
+}

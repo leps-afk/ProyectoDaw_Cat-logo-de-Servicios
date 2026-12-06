@@ -1,0 +1,113 @@
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* TITULO */
+.titulo {
+  color: #040403;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.texto-secundario {
+  color: #5B7553;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* BOTONES PRINCIPALES */
+.btn-principal {
+  background-color: #5B7553 !important;
+  color: #FFFFFF !important;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+.btn-principal:hover {
+  background-color: #8EB897 !important;
+  color: #FFFFFF !important;
+}
+
+/* BUSCADOR */
+mat-form-field {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* TABLA */
+table {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th.mat-mdc-header-cell {
+  background-color: #C3E8BD;
+  color: #040403;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+td.mat-mdc-cell {
+  color: #040403;
+  font-family: 'Poppins', sans-serif;
+}
+
+tr.mat-mdc-row:hover {
+  background-color: #f3faf2;
+}
+
+/* BOTONES DE ACCIONES */
+button[mat-icon-button] {
+  color: #5B7553;
+}
+
+/* MODAL */
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-header {
+  background-color: #C3E8BD;
+  border-bottom: none;
+}
+
+.modal-title {
+  color: #040403;
+  font-weight: 600;
+}
+
+.modal-body label {
+  color: #040403;
+  font-weight: 500;
+}
+
+.modal-body .form-control {
+  border-radius: 7px;
+  border: 1px solid #8EB897;
+}
+
+.modal-body .form-control:focus {
+  border-color: #5B7553;
+  box-shadow: 0 0 0 0.2rem rgba(91, 117, 83, 0.15);
+}
+
+/* CHECKBOX */
+.form-check-input:checked {
+  background-color: #5B7553;
+  border-color: #5B7553;
+}
+
+/* BOTON SECUNDARIO */
+.btn-secondary {
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+}

@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  /* ...el resto que ya tienes */
+}

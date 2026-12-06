@@ -1,3 +1,4 @@
+
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -8,9 +9,8 @@ import { EmpresasJson } from '../../servicios/empresas-json';
 import { Empresa } from '../../../models/Empresa';
 import { Validators as validators } from '@angular/forms';
 import { FormGroup, ReactiveFormsModule, FormBuilder } from '@angular/forms';
-
-
-
+import { AlertaMensaje } from '../../shared/alerta-mensaje/alerta-mensaje';
+import { RouterLink } from '@angular/router';
 declare const bootstrap: any;
 
 @Component({
@@ -21,7 +21,9 @@ declare const bootstrap: any;
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
-    MatInputModule
+    MatInputModule,
+    AlertaMensaje,
+    RouterLink
   ],
   templateUrl: './empresa-crud.html',
   styleUrl: './empresa-crud.css',
@@ -29,6 +31,10 @@ declare const bootstrap: any;
 export class EmpresaCrud implements OnInit, AfterViewInit {
 
   empresas = signal<Empresa[]>([]);
+
+  mostrarAlerta = signal(false);
+  tipoAlerta = signal<'exito' | 'error'>('exito');
+  mensajeAlerta = signal('');
 
   private miservicio = inject(EmpresasJson);
 
@@ -52,6 +58,13 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
     this.miservicio.getEmpresas().subscribe((data: Empresa[]) => {
       this.empresas.set(data);
     });
+  }
+
+  // Mostrar alerta
+  mostrarMensaje(mensaje: string) {
+    this.tipoAlerta.set('exito');
+    this.mensajeAlerta.set(mensaje);
+    this.mostrarAlerta.set(true);
   }
 
   // Inicializar formulario
@@ -113,7 +126,7 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
 
     if (confirmado) {
       this.miservicio.deleteEmpresa(empresa.id!).subscribe(() => {
-        alert('Eliminado exitosamente');
+        this.mostrarMensaje('Empresa eliminada correctamente');
         this.cargarEmpresas();
       });
     }
@@ -160,13 +173,13 @@ export class EmpresaCrud implements OnInit, AfterViewInit {
       };
 
       this.miservicio.updateEmpresa(dataConId).subscribe(() => {
-        alert('Actualizado exitosamente');
+        this.mostrarMensaje('Empresa actualizada correctamente');
         this.cargarEmpresas();
       });
 
     } else {
       this.miservicio.addEmpresa(data).subscribe(() => {
-        alert('Agregado exitosamente');
+        this.mostrarMensaje('Empresa registrada correctamente');
         this.cargarEmpresas();
       });
     }
